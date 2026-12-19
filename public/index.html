@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hollywood Hills Have Eyes — Late-Night Sanctuary</title>
+    <meta
+      name="description"
+      content="Hollywood Hills Have Eyes — An invitation-only subterranean listening sanctuary carved beneath the Mulholland ridge. Thursday through Sunday, 10 PM to 4 AM."
+    />
+    <meta name="theme-color" content="#060505" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060505'/%3E%3Cpath d='M8 32 Q32 14 56 32 Q32 50 8 32 Z' fill='none' stroke='%23cba35c' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff4429'/%3E%3Ccircle cx='32' cy='32' r='2.8' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Subtle 35mm analog film grain texture -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Fixed Full-Bleed Hero Video Stage (Upper/Center 2/3 Safe-Zone Protected) -->
+    <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
+      <video
+        id="hero-video"
+        class="cinema-video"
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        poster="/videos/club-poster.jpg"
+        disablepictureinpicture
+      >
+        <source src="/videos/club-hero.webm" type="video/webm" />
+        <source src="/videos/club-hero.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Dark bottom-up safe-zone gradient vignette: leaves upper/center 2/3 unobstructed -->
+      <div class="cinema-vignette"></div>
+
+      <!-- Subtle anamorphic horizon accent that intensifies at the ignition beat -->
+      <div class="cinema-flare-line" id="cinema-flare-line"></div>
+    </div>
+
+    <!-- Minimal Fixed Navigation -->
+    <header class="site-header" id="site-header">
+      <a href="#top" class="brand-mark" aria-label="Hollywood Hills Have Eyes Home">
+        <span class="brand-mark-title">HOLLYWOOD HILLS HAVE EYES</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#chapter-sound" class="nav-link" data-scroll-target="0.34">The Room</a>
+        <a href="#lineup" class="nav-link">Lineup</a>
+        <a href="#protocols" class="nav-link">Protocols</a>
+        <button type="button" class="nav-cta" id="header-reserve-btn">
+          Reserve Table
+        </button>
+      </nav>
+    </header>
+
+    <!-- Fixed Lower-Third Choreographed Copy Stage (Strictly Anchored in Lower Third) -->
+    <section
+      class="lower-third-stage"
+      id="lower-third-stage"
+      aria-live="polite"
+      aria-label="Hollywood Hills Have Eyes Introduction"
+    >
+      <div class="lower-third-inner">
+        <!-- Chapter 0: 00:00 – 00:03.6 -->
+        <article class="story-beat is-active" data-beat="0">
+          <p class="beat-kicker">MULHOLLAND OVERLOOK · THU – SUN · 22:00 – 04:00</p>
+          <div class="beat-row">
+            <div class="beat-copy">
+              <h1 class="hero-title">Hollywood Hills Have Eyes</h1>
+              <p class="beat-lead">
+                An invitation-only subterranean listening sanctuary carved beneath the canyon ridge.
+              </p>
+            </div>
+            <div class="beat-actions">
+              <button type="button" class="btn-primary" data-open-concierge="General Table Inquiry">
+                Reserve a Table
+              </button>
+              <a href="#venue-sections" class="btn-ghost">
+                Venue Details
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 1: 00:03.6 – 00:07.5 (The Turn & Ignition) -->
+        <article class="story-beat" data-beat="1">
+          <p class="beat-kicker">ACT I · 126 BPM DARK MELODIC TECHNO</p>
+          <div class="beat-row">
+            <div class="beat-copy">
+              <h2 class="beat-title">When the Ridge Goes Dark, the Room Ignites</h2>
+              <p class="beat-lead">
+                Custom four-point warm analog sound, vintage tungsten sconces, and a strict zero-phone floor built for total nocturnal immersion.
+              </p>
+            </div>
+            <div class="beat-meta">
+              <div class="meta-stat">
+                <span class="meta-label">ACOUSTICS</span>
+                <span class="meta-value">4-Point Analog Horn Array</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-label">CAPACITY</span>
+                <span class="meta-value">240 Guests Strictly</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 2: 00:07.5 – 00:11.4 (The Salon) -->
+        <article class="story-beat" data-beat="2">
+          <p class="beat-kicker">ACT II · THE OVERLOOK SALON</p>
+          <div class="beat-row">
+            <div class="beat-copy">
+              <h2 class="beat-title">Sixteen Velvet Booths. One Unbroken Horizon.</h2>
+              <p class="beat-lead">
+                Elevated mezzanine seating with dedicated table hosts, cellar-aged agave pours, and direct sightlines across the haze.
+              </p>
+            </div>
+            <div class="beat-meta">
+              <div class="meta-stat">
+                <span class="meta-label">SERVICE</span>
+                <span class="meta-value">Private Mezcal &amp; Champagne Vault</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-label">DRESS</span>
+                <span class="meta-value">Nocturnal Tailored · Strictly Enforced</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 3: 00:11.4 – 00:15.0 (The Arrival) -->
+        <article class="story-beat" data-beat="3">
+          <p class="beat-kicker">ACT III · PRIVATE ARRIVAL PROTOCOL</p>
+          <div class="beat-row">
+            <div class="beat-copy">
+              <h2 class="beat-title">See Everything. Be Seen by Few.</h2>
+              <p class="beat-lead">
+                Unmarked canyon gate coordinates and valet passcodes are dispatched two hours prior to doors.
+              </p>
+            </div>
+            <div class="beat-actions">
+              <button type="button" class="btn-primary" data-open-concierge="Private Overlook Booth">
+                Request Entry &amp; Tables
+              </button>
+              <a href="#lineup" class="btn-ghost">
+                Upcoming Nights
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lower-Third Telemetry & Playback Control Strip -->
+        <div class="telemetry-bar">
+          <div class="telemetry-left">
+            <span class="scroll-cue" id="scroll-cue">SCROLL TO SCRUB FILM</span>
+            <span class="telemetry-sep" aria-hidden="true">/</span>
+            <span class="timecode" id="timecode-readout">00:00.0 / 00:15.0</span>
+          </div>
+
+          <div class="telemetry-right">
+            <div class="beat-dots" role="tablist" aria-label="Film Chapters">
+              <button type="button" class="beat-dot is-active" data-jump-progress="0" aria-label="Chapter 1"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.34" aria-label="Chapter 2"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.62" aria-label="Chapter 3"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.88" aria-label="Chapter 4"></button>
+            </div>
+
+            <button
+              type="button"
+              class="mode-toggle"
+              id="playback-mode-toggle"
+              aria-pressed="false"
+              title="Switch between scroll-driven frame scrubbing and continuous playback"
+            >
+              <span class="mode-label" id="playback-mode-label">MODE: SCROLL</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Razor-thin crimson progress hairline along the bottom edge -->
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Scroll Runway Driving the Fixed-Frame Video Scrubbing -->
+    <div class="scroll-runway" id="top">
+      <div class="runway-anchor" id="chapter-intro" data-progress="0"></div>
+      <div class="runway-anchor" id="chapter-sound" data-progress="0.34"></div>
+      <div class="runway-anchor" id="chapter-salon" data-progress="0.62"></div>
+      <div class="runway-anchor" id="chapter-arrival" data-progress="0.88"></div>
+    </div>
+
+    <!-- Main Editorial Venue Information (Rises After Film Runway Completes) -->
+    <main class="venue-sections" id="venue-sections">
+      <!-- Upcoming Nights / Residency Lineup -->
+      <section class="content-section" id="lineup" aria-labelledby="lineup-heading">
+        <div class="section-shell">
+          <div class="section-header">
+            <p class="section-eyebrow">NOCTURNAL CALENDAR · DECEMBER 2026</p>
+            <h2 class="section-heading" id="lineup-heading">Upcoming Nights</h2>
+          </div>
+
+          <div class="lineup-table" role="list">
+            <article class="lineup-row" role="listitem">
+              <div class="lineup-date">
+                <span class="day-code">FRI</span>
+                <span class="date-num">DEC 18</span>
+              </div>
+              <div class="lineup-billing">
+                <h3 class="artist-name">Vespera &amp; Kaelen (Extended 4-Hr Set)</h3>
+                <p class="artist-detail">Main Sanctuary · Dark Melodic Techno / Analog Modular</p>
+              </div>
+              <div class="lineup-time">22:00 – 04:00</div>
+              <div class="lineup-action">
+                <button type="button" class="link-action" data-open-concierge="Fri Dec 18 — Vespera & Kaelen">
+                  Table Inquiry
+                </button>
+              </div>
+            </article>
+
+            <article class="lineup-row" role="listitem">
+              <div class="lineup-date">
+                <span class="day-code">SAT</span>
+                <span class="date-num">DEC 19</span>
+              </div>
+              <div class="lineup-billing">
+                <h3 class="artist-name">Soren Vale b2b Maren Solis</h3>
+                <p class="artist-detail">Main Sanctuary &amp; Overlook · Hypnotic Peak-Time / Driving 126 BPM</p>
+              </div>
+              <div class="lineup-time">22:00 – 04:00</div>
+              <div class="lineup-action">
+                <button type="button" class="link-action" data-open-concierge="Sat Dec 19 — Soren Vale b2b Maren Solis">
+                  Table Inquiry
+                </button>
+              </div>
+            </article>
+
+            <article class="lineup-row" role="listitem">
+              <div class="lineup-date">
+                <span class="day-code">SUN</span>
+                <span class="date-num">DEC 20</span>
+              </div>
+              <div class="lineup-billing">
+                <h3 class="artist-name">Canyon Afterhours: House Residents</h3>
+                <p class="artist-detail">The Velvet Lounge · Deep Minimal / Vinyl-Only Closing</p>
+              </div>
+              <div class="lineup-time">21:30 – 03:00</div>
+              <div class="lineup-action">
+                <button type="button" class="link-action" data-open-concierge="Sun Dec 20 — Canyon Afterhours">
+                  Table Inquiry
+                </button>
+              </div>
+            </article>
+
+            <article class="lineup-row" role="listitem">
+              <div class="lineup-date">
+                <span class="day-code">THU</span>
+                <span class="date-num">DEC 31</span>
+              </div>
+              <div class="lineup-billing">
+                <h3 class="artist-name">New Year's Eve: Eyes Wide in the Hills</h3>
+                <p class="artist-detail">Full Estate Takeover · Unannounced International Guest</p>
+              </div>
+              <div class="lineup-time">21:00 – 06:00</div>
+              <div class="lineup-action">
+                <button type="button" class="link-action" data-open-concierge="NYE Dec 31 — Eyes Wide in the Hills">
+                  Private Waitlist
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- House Protocols & Venue Coordinates -->
+      <section class="content-section section-bordered" id="protocols" aria-labelledby="protocols-heading">
+        <div class="section-shell">
+          <div class="section-header">
+            <p class="section-eyebrow">THE SANCTUARY · HOUSE ETIQUETTE</p>
+            <h2 class="section-heading" id="protocols-heading">Protocols &amp; Arrival</h2>
+          </div>
+
+          <div class="protocols-grid">
+            <div class="protocol-column">
+              <div class="protocol-item">
+                <span class="protocol-index">01</span>
+                <div>
+                  <h3 class="protocol-title">Zero-Phone Dance Floor</h3>
+                  <p class="protocol-text">
+                    Camera lenses are sealed upon arrival. What unfolds inside the haze stays inside the canyon — no flash, no filming, no exceptions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="protocol-item">
+                <span class="protocol-index">02</span>
+                <div>
+                  <h3 class="protocol-title">Nocturnal Dress Standard</h3>
+                  <p class="protocol-text">
+                    Architectural evening wear, monochrome black, silk, leather, and tailored silhouettes. Athletic wear, logos, and casual daytime footwear are declined at the gate.
+                  </p>
+                </div>
+              </div>
+
+              <div class="protocol-item">
+                <span class="protocol-index">03</span>
+                <div>
+                  <h3 class="protocol-title">Acoustic Architecture</h3>
+                  <p class="protocol-text">
+                    Engineered around a custom four-point warm analog horn system tuned for subterranean clarity — heavy rolling sub-bass without ear fatigue.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="location-panel" aria-label="Hours and Location">
+              <p class="location-label">COORDINATES</p>
+              <p class="location-coords">34.1228° N, 118.3742° W</p>
+              <p class="location-address">
+                Mulholland Corridor Overlook<br />
+                Hollywood Hills West, Los Angeles, CA
+              </p>
+
+              <dl class="location-facts">
+                <div>
+                  <dt>HOURS</dt>
+                  <dd>Thu – Sun · 10:00 PM – 4:00 AM</dd>
+                </div>
+                <div>
+                  <dt>AGE</dt>
+                  <dd>21+ with Government-Issued Photo ID</dd>
+                </div>
+                <div>
+                  <dt>ARRIVAL</dt>
+                  <dd>Private Valet &amp; Discreet Black-Car Drop Only</dd>
+                </div>
+                <div>
+                  <dt>CONCIERGE</dt>
+                  <dd>
+                    <a href="mailto:concierge@hollywoodhillshaveeyes.com" class="inline-gold-link">
+                      concierge@hollywoodhillshaveeyes.com
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIP Table Tiers -->
+      <section class="content-section section-bordered" id="reserve" aria-labelledby="reserve-heading">
+        <div class="section-shell">
+          <div class="section-header">
+            <p class="section-eyebrow">BOTTLE SERVICE &amp; PRIVATE SALONS</p>
+            <h2 class="section-heading" id="reserve-heading">Table Reservations</h2>
+          </div>
+
+          <div class="tiers-grid">
+            <article class="tier-item">
+              <p class="tier-kicker">UP TO 6 GUESTS</p>
+              <h3 class="tier-name">Floor Rail Alcove</h3>
+              <p class="tier-price">$1,800 minimum</p>
+              <p class="tier-desc">
+                Steps from the main sound array with unobstructed DJ booth perspective, expedited gate escort, and dedicated cocktail host.
+              </p>
+              <button
+                type="button"
+                class="btn-tier"
+                data-open-concierge="Floor Rail Alcove (Up to 6 Guests)"
+              >
+                Inquire for Alcove
+              </button>
+            </article>
+
+            <article class="tier-item tier-featured">
+              <p class="tier-kicker">UP TO 10 GUESTS</p>
+              <h3 class="tier-name">Mezzanine Overlook</h3>
+              <p class="tier-price">$3,500 minimum</p>
+              <p class="tier-desc">
+                Elevated plush velvet banquette framing the disco truss and room-wide laser sightlines, paired with rare cellar agave &amp; champagne selections.
+              </p>
+              <button
+                type="button"
+                class="btn-tier btn-tier-primary"
+                data-open-concierge="Mezzanine Overlook (Up to 10 Guests)"
+              >
+                Inquire for Overlook
+              </button>
+            </article>
+
+            <article class="tier-item">
+              <p class="tier-kicker">UP TO 16 GUESTS</p>
+              <h3 class="tier-name">The Eye — Private Vault</h3>
+              <p class="tier-price">$6,500 minimum</p>
+              <p class="tier-desc">
+                Secluded rear-gate entrance, acoustic glass-curtain salon with private bar steward, custom bottle curation, and direct tunnel access.
+              </p>
+              <button
+                type="button"
+                class="btn-tier"
+                data-open-concierge="The Eye — Private Vault (Up to 16 Guests)"
+              >
+                Inquire for Private Vault
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimal Editorial Footer -->
+      <footer class="site-footer">
+        <div class="section-shell footer-inner">
+          <div class="footer-brand">
+            <span class="footer-title">HOLLYWOOD HILLS HAVE EYES</span>
+            <span class="footer-sub">LOS ANGELES · EST. MMXXVI</span>
+          </div>
+          <div class="footer-links">
+            <a href="#top" class="footer-link">Replay Film</a>
+            <a href="#lineup" class="footer-link">Calendar</a>
+            <a href="#protocols" class="footer-link">Protocols</a>
+            <a href="mailto:concierge@hollywoodhillshaveeyes.com" class="footer-link">Concierge</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Concierge Reservation Modal -->
+    <div
+      class="modal-backdrop"
+      id="concierge-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-sheet">
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close concierge sheet">
+          &times;
+        </button>
+        <p class="section-eyebrow">DIRECT VIP DESK</p>
+        <h2 class="modal-heading" id="modal-title">Private Table Concierge</h2>
+        <p class="modal-context" id="modal-context">Selected: General Table Inquiry</p>
+        <p class="modal-copy">
+          Tables and late-night entry confirmations are handled directly by our canyon host desk. Include your preferred date, party size, and full guest names. Exact arrival coordinates are released two hours prior to doors.
+        </p>
+
+        <div class="modal-channels">
+          <a
+            href="mailto:concierge@hollywoodhillshaveeyes.com?subject=Table%20Inquiry%20%E2%80%94%20Hollywood%20Hills%20Have%20Eyes"
+            class="btn-primary modal-action-link"
+            id="modal-email-link"
+          >
+            Compose Concierge Email
+          </a>
+          <a href="tel:+13105550194" class="btn-ghost modal-action-link">
+            SMS / Host Line · +1 (310) 555-0194
+          </a>
+        </div>
+
+        <p class="modal-footnote">
+          Desk responds daily 14:00 – 02:00 PST · Strict 21+ admission.
+        </p>
+      </div>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

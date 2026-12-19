@@ -1,0 +1,14 @@
+{
+  "name": "hollywood-hills-have-eyes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hollywood Hills Have Eyes — Nocturnal scroll-choreographed nightclub landing experience",
+  "scripts": {
+    "start": "node server.js",
+    "generate-video": "python3 scripts/generate_hero_video.py"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
