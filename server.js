@@ -39,7 +39,12 @@ app.use(
 app.use(
   express.static(PUBLIC_DIR, {
     etag: true,
-    maxAge: '10m',
+    maxAge: 0,
+    setHeaders(res, filePath) {
+      if (filePath.endsWith('.html') || filePath.endsWith('.css') || filePath.endsWith('.js')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
   })
 );
 

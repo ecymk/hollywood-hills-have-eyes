@@ -268,8 +268,10 @@
     const minY = vh - drawH;
     const maxY = 0;
 
+    // Keep Hills/EYES neon sign visible on 16:10 laptops while staying centered on 16:9 and portrait phones
+    const anchorX = viewAspect >= 1.25 && viewAspect < 1.72 ? 0.34 : 0.5;
     // Anchor Y at 0.28 so face & horizontal anamorphic eye flare stay cleanly in upper/center two-thirds
-    const drawX = clamp((vw - drawW) * 0.5 + panX, minX, maxX);
+    const drawX = clamp((vw - drawW) * anchorX + panX, minX, maxX);
     const drawY = clamp((vh - drawH) * 0.28 + panY, minY, maxY);
 
     return {
