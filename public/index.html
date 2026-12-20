@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hollywood Hills Have Eyes — Late-Night Sanctuary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hollywood Hills Have Eyes — Subterranean Late-Night Sanctuary</title>
     <meta
       name="description"
       content="Hollywood Hills Have Eyes — An invitation-only subterranean listening sanctuary carved beneath the Mulholland ridge. Thursday through Sunday, 10 PM to 4 AM."
@@ -12,29 +12,35 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060505'/%3E%3Cpath d='M8 32 Q32 14 56 32 Q32 50 8 32 Z' fill='none' stroke='%23cba35c' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff4429'/%3E%3Ccircle cx='32' cy='32' r='2.8' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060505'/%3E%3Cpath d='M8 32 Q32 14 56 32 Q32 50 8 32 Z' fill='none' stroke='%23cca35c' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff4529'/%3E%3Ccircle cx='32' cy='32' r='2.8' fill='%23ffffff'/%3E%3C/svg%3E"
     />
+    <link rel="preload" as="image" href="/videos/plates/plate-0.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/videos/plates/plate-2.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <!-- Subtle 35mm analog film grain texture -->
+    <!-- Subtle 35mm film grain layer -->
     <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- Fixed Full-Bleed Hero Video Stage (Upper/Center 2/3 Safe-Zone Protected) -->
+    <!-- Fixed 60fps GPU-Accelerated Cinema Stage (Upper/Center 2/3 Safe-Zone Protected) -->
     <div class="cinema-stage" id="cinema-stage" aria-hidden="true">
+      <!-- Primary 60fps requestAnimationFrame compositor canvas -->
+      <canvas id="cinema-canvas" class="cinema-canvas"></canvas>
+
+      <!-- Semantic video fallback kept wired to WebM/MP4 hero assets -->
       <video
         id="hero-video"
-        class="cinema-video"
+        class="cinema-video-fallback"
         muted
         playsinline
         webkit-playsinline
-        preload="auto"
+        preload="metadata"
         poster="/videos/club-poster.jpg"
         disablepictureinpicture
       >
@@ -42,21 +48,35 @@
         <source src="/videos/club-hero.mp4" type="video/mp4" />
       </video>
 
-      <!-- Dark bottom-up safe-zone gradient vignette: leaves upper/center 2/3 unobstructed -->
+      <!-- Bottom-up obsidian safe-zone vignette leaving upper/center 2/3 crystal clear -->
       <div class="cinema-vignette"></div>
 
-      <!-- Subtle anamorphic horizon accent that intensifies at the ignition beat -->
-      <div class="cinema-flare-line" id="cinema-flare-line"></div>
+      <!-- Subtle 35mm anamorphic viewfinder corner reticles -->
+      <div class="viewfinder-frame" id="viewfinder-frame">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+        <span class="vf-spec vf-spec-left">35MM ANAMORPHIC · f/1.8</span>
+        <span class="vf-spec vf-spec-right" id="vf-bpm-readout">126 BPM · REC</span>
+      </div>
     </div>
 
-    <!-- Minimal Fixed Navigation -->
+    <!-- Custom GPU optical cursor / touch halo -->
+    <div class="optical-reticle" id="optical-reticle" aria-hidden="true">
+      <div class="reticle-ring"></div>
+      <div class="reticle-core"></div>
+    </div>
+
+    <!-- Minimal Fixed Top Navigation -->
     <header class="site-header" id="site-header">
       <a href="#top" class="brand-mark" aria-label="Hollywood Hills Have Eyes Home">
+        <span class="brand-eye-glyph" aria-hidden="true"></span>
         <span class="brand-mark-title">HOLLYWOOD HILLS HAVE EYES</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#chapter-sound" class="nav-link" data-scroll-target="0.34">The Room</a>
+        <a href="#chapter-ignition" class="nav-link" data-scroll-target="0.28">The Room</a>
         <a href="#lineup" class="nav-link">Lineup</a>
         <a href="#protocols" class="nav-link">Protocols</a>
         <button type="button" class="nav-cta" id="header-reserve-btn">
@@ -70,17 +90,20 @@
       class="lower-third-stage"
       id="lower-third-stage"
       aria-live="polite"
-      aria-label="Hollywood Hills Have Eyes Introduction"
+      aria-label="Hollywood Hills Have Eyes Story"
     >
       <div class="lower-third-inner">
-        <!-- Chapter 0: 00:00 – 00:03.6 -->
+        <!-- Beat 0: Opening Profile & First-Second Ignition Tease -->
         <article class="story-beat is-active" data-beat="0">
-          <p class="beat-kicker">MULHOLLAND OVERLOOK · THU – SUN · 22:00 – 04:00</p>
+          <div class="beat-kicker-row">
+            <p class="beat-kicker">MULHOLLAND OVERLOOK · THU – SUN · 22:00 – 04:00</p>
+            <span class="beat-index">01 / 04</span>
+          </div>
           <div class="beat-row">
             <div class="beat-copy">
-              <h1 class="hero-title">Hollywood Hills Have Eyes</h1>
+              <h1 class="hero-title">Hollywood Hills Have <em>Eyes</em></h1>
               <p class="beat-lead">
-                An invitation-only subterranean listening sanctuary carved beneath the canyon ridge.
+                An invitation-only subterranean listening sanctuary carved beneath the canyon ridge. Move, drag, or scroll to ignite the room.
               </p>
             </div>
             <div class="beat-actions">
@@ -94,14 +117,17 @@
           </div>
         </article>
 
-        <!-- Chapter 1: 00:03.6 – 00:07.5 (The Turn & Ignition) -->
+        <!-- Beat 1: Immediate Scroll Ignition -->
         <article class="story-beat" data-beat="1">
-          <p class="beat-kicker">ACT I · 126 BPM DARK MELODIC TECHNO</p>
+          <div class="beat-kicker-row">
+            <p class="beat-kicker">ACT I · 126 BPM DARK MELODIC TECHNO</p>
+            <span class="beat-index">02 / 04</span>
+          </div>
           <div class="beat-row">
             <div class="beat-copy">
-              <h2 class="beat-title">When the Ridge Goes Dark, the Room Ignites</h2>
+              <h2 class="beat-title">When the Ridge Goes Dark, the Room <em>Ignites</em></h2>
               <p class="beat-lead">
-                Custom four-point warm analog sound, vintage tungsten sconces, and a strict zero-phone floor built for total nocturnal immersion.
+                Custom four-point warm analog acoustics, vintage tungsten sconces, and a strict zero-phone dance floor built for total nocturnal immersion.
               </p>
             </div>
             <div class="beat-meta">
@@ -117,37 +143,43 @@
           </div>
         </article>
 
-        <!-- Chapter 2: 00:07.5 – 00:11.4 (The Salon) -->
+        <!-- Beat 2: Full Volumetric Climax -->
         <article class="story-beat" data-beat="2">
-          <p class="beat-kicker">ACT II · THE OVERLOOK SALON</p>
+          <div class="beat-kicker-row">
+            <p class="beat-kicker">ACT II · THE OVERLOOK SALON</p>
+            <span class="beat-index">03 / 04</span>
+          </div>
           <div class="beat-row">
             <div class="beat-copy">
-              <h2 class="beat-title">Sixteen Velvet Booths. One Unbroken Horizon.</h2>
+              <h2 class="beat-title">Sixteen Velvet Booths. One Unbroken <em>Horizon.</em></h2>
               <p class="beat-lead">
-                Elevated mezzanine seating with dedicated table hosts, cellar-aged agave pours, and direct sightlines across the haze.
+                Elevated mezzanine seating with dedicated table hosts, cellar-aged agave pours, and unobstructed sightlines across the haze.
               </p>
             </div>
             <div class="beat-meta">
               <div class="meta-stat">
-                <span class="meta-label">SERVICE</span>
-                <span class="meta-value">Private Mezcal &amp; Champagne Vault</span>
+                <span class="meta-label">VAULT</span>
+                <span class="meta-value">Rare Mezcal &amp; Grower Champagne</span>
               </div>
               <div class="meta-stat">
-                <span class="meta-label">DRESS</span>
+                <span class="meta-label">ATTIRE</span>
                 <span class="meta-value">Nocturnal Tailored · Strictly Enforced</span>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Chapter 3: 00:11.4 – 00:15.0 (The Arrival) -->
+        <!-- Beat 3: Arrival & Invitation -->
         <article class="story-beat" data-beat="3">
-          <p class="beat-kicker">ACT III · PRIVATE ARRIVAL PROTOCOL</p>
+          <div class="beat-kicker-row">
+            <p class="beat-kicker">ACT III · PRIVATE ARRIVAL PROTOCOL</p>
+            <span class="beat-index">04 / 04</span>
+          </div>
           <div class="beat-row">
             <div class="beat-copy">
-              <h2 class="beat-title">See Everything. Be Seen by Few.</h2>
+              <h2 class="beat-title">See Everything. Be Seen by <em>Few.</em></h2>
               <p class="beat-lead">
-                Unmarked canyon gate coordinates and valet passcodes are dispatched two hours prior to doors.
+                Unmarked canyon gate coordinates and discreet valet passcodes are dispatched two hours prior to doors.
               </p>
             </div>
             <div class="beat-actions">
@@ -161,20 +193,29 @@
           </div>
         </article>
 
-        <!-- Lower-Third Telemetry & Playback Control Strip -->
+        <!-- Interactive Touch & Mouse Scrubber + 60fps Telemetry Strip -->
         <div class="telemetry-bar">
           <div class="telemetry-left">
-            <span class="scroll-cue" id="scroll-cue">SCROLL TO SCRUB FILM</span>
+            <div class="bpm-meter" id="bpm-meter" aria-hidden="true">
+              <span class="bpm-bar"></span>
+              <span class="bpm-bar"></span>
+              <span class="bpm-bar"></span>
+              <span class="bpm-bar"></span>
+              <span class="bpm-bar"></span>
+            </div>
+            <span class="scroll-cue" id="scroll-cue">SCROLL OR DRAG TO IGNITE</span>
             <span class="telemetry-sep" aria-hidden="true">/</span>
             <span class="timecode" id="timecode-readout">00:00.0 / 00:15.0</span>
+            <span class="telemetry-sep hide-sm" aria-hidden="true">/</span>
+            <span class="frame-readout hide-sm" id="frame-readout">FRM 000</span>
           </div>
 
           <div class="telemetry-right">
             <div class="beat-dots" role="tablist" aria-label="Film Chapters">
-              <button type="button" class="beat-dot is-active" data-jump-progress="0" aria-label="Chapter 1"></button>
-              <button type="button" class="beat-dot" data-jump-progress="0.34" aria-label="Chapter 2"></button>
-              <button type="button" class="beat-dot" data-jump-progress="0.62" aria-label="Chapter 3"></button>
-              <button type="button" class="beat-dot" data-jump-progress="0.88" aria-label="Chapter 4"></button>
+              <button type="button" class="beat-dot is-active" data-jump-progress="0" aria-label="Chapter 1: Opening"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.28" aria-label="Chapter 2: Ignition"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.58" aria-label="Chapter 3: The Salon"></button>
+              <button type="button" class="beat-dot" data-jump-progress="0.88" aria-label="Chapter 4: Arrival"></button>
             </div>
 
             <button
@@ -182,7 +223,7 @@
               class="mode-toggle"
               id="playback-mode-toggle"
               aria-pressed="false"
-              title="Switch between scroll-driven frame scrubbing and continuous playback"
+              title="Toggle between scroll-driven scrubbing and continuous 60fps playback"
             >
               <span class="mode-label" id="playback-mode-label">MODE: SCROLL</span>
             </button>
@@ -190,39 +231,71 @@
         </div>
       </div>
 
-      <!-- Razor-thin crimson progress hairline along the bottom edge -->
-      <div class="progress-track" aria-hidden="true">
+      <!-- Interactive Touch & Cursor Film Scrubber Rail -->
+      <div
+        class="progress-track"
+        id="scrub-rail"
+        role="slider"
+        tabindex="0"
+        aria-label="Scrub 15-second film timeline"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
         <div class="progress-fill" id="progress-fill"></div>
+        <div class="progress-head" id="progress-head"></div>
       </div>
     </section>
 
-    <!-- Scroll Runway Driving the Fixed-Frame Video Scrubbing -->
+    <!-- Scroll Runway Driving Fixed-Frame Cinema Choreography -->
     <div class="scroll-runway" id="top">
       <div class="runway-anchor" id="chapter-intro" data-progress="0"></div>
-      <div class="runway-anchor" id="chapter-sound" data-progress="0.34"></div>
-      <div class="runway-anchor" id="chapter-salon" data-progress="0.62"></div>
+      <div class="runway-anchor" id="chapter-ignition" data-progress="0.28"></div>
+      <div class="runway-anchor" id="chapter-salon" data-progress="0.58"></div>
       <div class="runway-anchor" id="chapter-arrival" data-progress="0.88"></div>
     </div>
 
-    <!-- Main Editorial Venue Information (Rises After Film Runway Completes) -->
+    <!-- Main Editorial Venue Showcase (Rises After Film Runway Completes) -->
     <main class="venue-sections" id="venue-sections">
+      <!-- Architectural Telemetry Ribbon -->
+      <div class="venue-ribbon">
+        <div class="section-shell ribbon-grid">
+          <div class="ribbon-cell">
+            <span class="ribbon-label">SOUND SYSTEM</span>
+            <span class="ribbon-value">Custom 4-Point Warm Analog Array</span>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-label">TEMPO ARC</span>
+            <span class="ribbon-value">122 – 128 BPM Nocturnal Melodic</span>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-label">LOS ANGELES TIME</span>
+            <span class="ribbon-value" id="la-live-clock">--:--:-- PST</span>
+          </div>
+          <div class="ribbon-cell">
+            <span class="ribbon-label">SANCTUARY STATUS</span>
+            <span class="ribbon-value ribbon-accent" id="doors-status">DOORS 22:00 TONIGHT</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Upcoming Nights / Residency Lineup -->
       <section class="content-section" id="lineup" aria-labelledby="lineup-heading">
         <div class="section-shell">
           <div class="section-header">
             <p class="section-eyebrow">NOCTURNAL CALENDAR · DECEMBER 2026</p>
-            <h2 class="section-heading" id="lineup-heading">Upcoming Nights</h2>
+            <h2 class="section-heading" id="lineup-heading">Upcoming <em>Nights</em></h2>
           </div>
 
           <div class="lineup-table" role="list">
-            <article class="lineup-row" role="listitem">
+            <article class="lineup-row sheen-surface" role="listitem">
               <div class="lineup-date">
                 <span class="day-code">FRI</span>
                 <span class="date-num">DEC 18</span>
               </div>
               <div class="lineup-billing">
-                <h3 class="artist-name">Vespera &amp; Kaelen (Extended 4-Hr Set)</h3>
-                <p class="artist-detail">Main Sanctuary · Dark Melodic Techno / Analog Modular</p>
+                <h3 class="artist-name">Vespera &amp; Kaelen <em>(Extended 4-Hr Set)</em></h3>
+                <p class="artist-detail">Main Sanctuary · Dark Melodic Techno / Live Analog Modular</p>
               </div>
               <div class="lineup-time">22:00 – 04:00</div>
               <div class="lineup-action">
@@ -232,13 +305,13 @@
               </div>
             </article>
 
-            <article class="lineup-row" role="listitem">
+            <article class="lineup-row sheen-surface" role="listitem">
               <div class="lineup-date">
                 <span class="day-code">SAT</span>
                 <span class="date-num">DEC 19</span>
               </div>
               <div class="lineup-billing">
-                <h3 class="artist-name">Soren Vale b2b Maren Solis</h3>
+                <h3 class="artist-name">Soren Vale <em>b2b</em> Maren Solis</h3>
                 <p class="artist-detail">Main Sanctuary &amp; Overlook · Hypnotic Peak-Time / Driving 126 BPM</p>
               </div>
               <div class="lineup-time">22:00 – 04:00</div>
@@ -249,14 +322,14 @@
               </div>
             </article>
 
-            <article class="lineup-row" role="listitem">
+            <article class="lineup-row sheen-surface" role="listitem">
               <div class="lineup-date">
                 <span class="day-code">SUN</span>
                 <span class="date-num">DEC 20</span>
               </div>
               <div class="lineup-billing">
-                <h3 class="artist-name">Canyon Afterhours: House Residents</h3>
-                <p class="artist-detail">The Velvet Lounge · Deep Minimal / Vinyl-Only Closing</p>
+                <h3 class="artist-name">Canyon Afterhours: <em>House Residents</em></h3>
+                <p class="artist-detail">The Velvet Lounge · Deep Minimal / Vinyl-Only Closing Ritual</p>
               </div>
               <div class="lineup-time">21:30 – 03:00</div>
               <div class="lineup-action">
@@ -266,14 +339,14 @@
               </div>
             </article>
 
-            <article class="lineup-row" role="listitem">
+            <article class="lineup-row sheen-surface" role="listitem">
               <div class="lineup-date">
                 <span class="day-code">THU</span>
                 <span class="date-num">DEC 31</span>
               </div>
               <div class="lineup-billing">
-                <h3 class="artist-name">New Year's Eve: Eyes Wide in the Hills</h3>
-                <p class="artist-detail">Full Estate Takeover · Unannounced International Guest</p>
+                <h3 class="artist-name">New Year's Eve: <em>Eyes Wide in the Hills</em></h3>
+                <p class="artist-detail">Full Estate Takeover · Unannounced International Headliner</p>
               </div>
               <div class="lineup-time">21:00 – 06:00</div>
               <div class="lineup-action">
@@ -291,7 +364,7 @@
         <div class="section-shell">
           <div class="section-header">
             <p class="section-eyebrow">THE SANCTUARY · HOUSE ETIQUETTE</p>
-            <h2 class="section-heading" id="protocols-heading">Protocols &amp; Arrival</h2>
+            <h2 class="section-heading" id="protocols-heading">Protocols &amp; <em>Arrival</em></h2>
           </div>
 
           <div class="protocols-grid">
@@ -311,7 +384,7 @@
                 <div>
                   <h3 class="protocol-title">Nocturnal Dress Standard</h3>
                   <p class="protocol-text">
-                    Architectural evening wear, monochrome black, silk, leather, and tailored silhouettes. Athletic wear, logos, and casual daytime footwear are declined at the gate.
+                    Architectural evening wear, monochrome black, silk, leather, and tailored silhouettes. Athletic wear, visible logos, and casual daytime footwear are declined at the gate.
                   </p>
                 </div>
               </div>
@@ -321,13 +394,13 @@
                 <div>
                   <h3 class="protocol-title">Acoustic Architecture</h3>
                   <p class="protocol-text">
-                    Engineered around a custom four-point warm analog horn system tuned for subterranean clarity — heavy rolling sub-bass without ear fatigue.
+                    Engineered around a custom four-point warm analog horn array tuned for subterranean clarity — heavy rolling sub-bass with zero harshness or ear fatigue.
                   </p>
                 </div>
               </div>
             </div>
 
-            <aside class="location-panel" aria-label="Hours and Location">
+            <aside class="location-panel sheen-surface" aria-label="Hours and Location">
               <p class="location-label">COORDINATES</p>
               <p class="location-coords">34.1228° N, 118.3742° W</p>
               <p class="location-address">
@@ -367,11 +440,11 @@
         <div class="section-shell">
           <div class="section-header">
             <p class="section-eyebrow">BOTTLE SERVICE &amp; PRIVATE SALONS</p>
-            <h2 class="section-heading" id="reserve-heading">Table Reservations</h2>
+            <h2 class="section-heading" id="reserve-heading">Table <em>Reservations</em></h2>
           </div>
 
           <div class="tiers-grid">
-            <article class="tier-item">
+            <article class="tier-item sheen-surface">
               <p class="tier-kicker">UP TO 6 GUESTS</p>
               <h3 class="tier-name">Floor Rail Alcove</h3>
               <p class="tier-price">$1,800 minimum</p>
@@ -387,12 +460,12 @@
               </button>
             </article>
 
-            <article class="tier-item tier-featured">
-              <p class="tier-kicker">UP TO 10 GUESTS</p>
+            <article class="tier-item tier-featured sheen-surface">
+              <p class="tier-kicker">UP TO 10 GUESTS · SIGNATURE</p>
               <h3 class="tier-name">Mezzanine Overlook</h3>
               <p class="tier-price">$3,500 minimum</p>
               <p class="tier-desc">
-                Elevated plush velvet banquette framing the disco truss and room-wide laser sightlines, paired with rare cellar agave &amp; champagne selections.
+                Elevated plush velvet banquette framing the disco truss and room-wide laser sightlines, paired with rare cellar agave &amp; grower champagne selections.
               </p>
               <button
                 type="button"
@@ -403,12 +476,12 @@
               </button>
             </article>
 
-            <article class="tier-item">
+            <article class="tier-item sheen-surface">
               <p class="tier-kicker">UP TO 16 GUESTS</p>
               <h3 class="tier-name">The Eye — Private Vault</h3>
               <p class="tier-price">$6,500 minimum</p>
               <p class="tier-desc">
-                Secluded rear-gate entrance, acoustic glass-curtain salon with private bar steward, custom bottle curation, and direct tunnel access.
+                Secluded rear-gate entrance, acoustic glass-curtain salon with private bar steward, bespoke vintage bottle curation, and direct tunnel access.
               </p>
               <button
                 type="button"
@@ -427,7 +500,7 @@
         <div class="section-shell footer-inner">
           <div class="footer-brand">
             <span class="footer-title">HOLLYWOOD HILLS HAVE EYES</span>
-            <span class="footer-sub">LOS ANGELES · EST. MMXXVI</span>
+            <span class="footer-sub">LOS ANGELES · EST. MMXXVI · 34.1228° N</span>
           </div>
           <div class="footer-links">
             <a href="#top" class="footer-link">Replay Film</a>
@@ -453,7 +526,7 @@
           &times;
         </button>
         <p class="section-eyebrow">DIRECT VIP DESK</p>
-        <h2 class="modal-heading" id="modal-title">Private Table Concierge</h2>
+        <h2 class="modal-heading" id="modal-title">Private Table <em>Concierge</em></h2>
         <p class="modal-context" id="modal-context">Selected: General Table Inquiry</p>
         <p class="modal-copy">
           Tables and late-night entry confirmations are handled directly by our canyon host desk. Include your preferred date, party size, and full guest names. Exact arrival coordinates are released two hours prior to doors.

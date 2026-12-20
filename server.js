@@ -12,7 +12,7 @@ const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const VIDEOS_DIR = path.join(PUBLIC_DIR, 'videos');
 
-// Serve video assets with explicit MIME types, byte-range support, and clean cache headers
+// Serve video assets and WebP scrub plates with explicit MIME types and byte-range support
 app.use(
   '/videos',
   express.static(VIDEOS_DIR, {
@@ -24,8 +24,12 @@ app.use(
         res.setHeader('Content-Type', 'video/webm');
       } else if (filePath.endsWith('.mp4')) {
         res.setHeader('Content-Type', 'video/mp4');
+      } else if (filePath.endsWith('.webp')) {
+        res.setHeader('Content-Type', 'image/webp');
       } else if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) {
         res.setHeader('Content-Type', 'image/jpeg');
+      } else if (filePath.endsWith('.json')) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
       }
       res.setHeader('Accept-Ranges', 'bytes');
     },
@@ -39,9 +43,12 @@ app.use(
   })
 );
 
-// Lightweight readiness check for the hero media assets
+app.get('/favicon.ico', (_req, res) => {
+  res.status(204).end();
+});
+
 app.get('/api/media-status', (_req, res) => {
-  const files = ['club-hero.webm', 'club-hero.mp4', 'club-poster.jpg'];
+  const files = ['club-hero.webm', 'club-hero.mp4', 'club-poster.jpg', 'scrub-manifest.json'];
   const status = {};
   for (const name of files) {
     const fullPath = path.join(VIDEOS_DIR, name);
@@ -52,7 +59,10 @@ app.get('/api/media-status', (_req, res) => {
       status[name] = { exists: false, bytes: 0 };
     }
   }
-  const ready = status['club-hero.webm'].exists || status['club-hero.mp4'].exists;
+  const ready =
+    status['scrub-manifest.json'].exists ||
+    status['club-hero.webm'].exists ||
+    status['club-hero.mp4'].exists;
   res.json({ ready, files: status });
 });
 

@@ -1,0 +1,20 @@
+{
+  "mode": "plates",
+  "duration": 15.0,
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "plates": [
+    { "src": "/videos/plates/plate-0.webp", "at": 0.0 },
+    { "src": "/videos/plates/plate-1.webp", "at": 0.16 },
+    { "src": "/videos/plates/plate-2.webp", "at": 0.30 },
+    { "src": "/videos/plates/plate-3.webp", "at": 0.62 }
+  ],
+  "landmarks": {
+    "leftEye": { "x": 0.454, "y": 0.362 },
+    "rightEye": { "x": 0.524, "y": 0.360 },
+    "neon": { "x": 0.107, "y": 0.381 },
+    "disco": { "x": 0.356, "y": 0.145 },
+    "sconce": { "x": 0.913, "y": 0.365 }
+  }
+}

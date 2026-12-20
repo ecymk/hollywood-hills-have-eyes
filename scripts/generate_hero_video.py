@@ -8,9 +8,11 @@ October 22, 2026 and natively generates up to 15-second 16:9 24fps clips in a
 single continuous pass).
 
 Outputs (per <asset_constraints>):
-  - public/videos/club-hero.webm   (primary VP9, 24fps, muted -an, < 6 MB, dense keyframes)
-  - public/videos/club-hero.mp4    (H.264 yuv420p +faststart, 24fps, muted -an, < 8 MB)
-  - public/videos/club-poster.jpg  (first-frame JPEG poster)
+  - public/videos/club-hero.webm        (primary VP9, 24fps, muted -an, < 6 MB)
+  - public/videos/club-hero.mp4         (H.264 yuv420p +faststart, 24fps, muted -an, < 8 MB)
+  - public/videos/club-poster.jpg       (first-frame JPEG poster)
+  - public/videos/plates/frame_*.webp   (zero-stutter 60fps ImageBitmap scrub frames)
+  - public/videos/scrub-manifest.json   (canvas compositor manifest)
 """
 
 import argparse
@@ -25,11 +27,13 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 VIDEOS_DIR = ROOT_DIR / "public" / "videos"
+PLATES_DIR = VIDEOS_DIR / "plates"
 RAW_SOURCE_PATH = ROOT_DIR / "scripts" / "raw-hero-source.mp4"
 
 WEBM_OUT = VIDEOS_DIR / "club-hero.webm"
 MP4_OUT = VIDEOS_DIR / "club-hero.mp4"
 POSTER_OUT = VIDEOS_DIR / "club-poster.jpg"
+MANIFEST_OUT = VIDEOS_DIR / "scrub-manifest.json"
 
 MAX_WEBM_BYTES = 6 * 1024 * 1024  # 6 MB strict budget
 MAX_MP4_BYTES = 8 * 1024 * 1024   # 8 MB strict budget
@@ -90,7 +94,7 @@ def generate_raw_video(model: str, duration: str, resolution: str, out_path: Pat
     status = getattr(interaction, "status", None)
     print(f"[generate] Interaction created: id={interaction_id} status={status}")
 
-    poll_deadline = time.monotonic() + 900  # 15-minute ceiling
+    poll_deadline = time.monotonic() + 900
     while status not in ("completed", "failed", "cancelled", None):
         if time.monotonic() > poll_deadline:
             raise TimeoutError(f"Timed out waiting for interaction {interaction_id} (last status: {status})")
@@ -114,7 +118,6 @@ def generate_raw_video(model: str, duration: str, resolution: str, out_path: Pat
 
     if uri:
         print(f"[download] Retrieving generated video from URI: {uri}")
-        # If the URI is a Files API resource, wait briefly if still PROCESSING
         file_name = uri.split("/files/")[-1].split("?")[0] if "/files/" in uri else None
         if file_name:
             resource_name = f"files/{file_name}"
@@ -125,7 +128,7 @@ def generate_raw_video(model: str, duration: str, resolution: str, out_path: Pat
                     if state_name == "ACTIVE" or not state_name:
                         break
                     if state_name == "FAILED":
-                        raise RuntimeError(f"Uploaded/generated file entered FAILED state: {file_meta}")
+                        raise RuntimeError(f"Generated file entered FAILED state: {file_meta}")
                     print(f"[download] Waiting for file state ACTIVE (currently {state_name})...")
                     time.sleep(4)
                 except Exception as exc:
@@ -169,7 +172,61 @@ def probe_media(path: Path) -> dict:
     return json.loads(res.stdout)
 
 
-def transcode_assets(source_mp4: Path, target_width: int = 1280, target_height: int = 720) -> None:
+def extract_scrub_sequence(source_mp4: Path, duration: float, frame_count: int = 72) -> None:
+    """Extract WebP frames for zero-stutter 60fps ImageBitmap canvas scrubbing."""
+    PLATES_DIR.mkdir(parents=True, exist_ok=True)
+    for old in PLATES_DIR.glob("frame_*.webp"):
+        old.unlink()
+
+    sample_fps = max(1.0, frame_count / max(duration, 1.0))
+    run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(source_mp4),
+            "-vf",
+            f"fps={sample_fps:.4f},scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+            "-c:v",
+            "libwebp",
+            "-quality",
+            "78",
+            "-compression_level",
+            "5",
+            str(PLATES_DIR / "frame_%03d.webp"),
+        ]
+    )
+
+    frames = sorted(PLATES_DIR.glob("frame_*.webp"))
+    manifest = {
+        "mode": "sequence",
+        "duration": round(duration, 2),
+        "fps": 24,
+        "width": 1280,
+        "height": 720,
+        "plates": [
+            {"src": f"/videos/plates/{f.name}", "at": round(i / max(len(frames) - 1, 1), 4)}
+            for i, f in enumerate(frames)
+        ],
+        "landmarks": {
+            "leftEye": {"x": 0.454, "y": 0.362},
+            "rightEye": {"x": 0.524, "y": 0.360},
+            "neon": {"x": 0.107, "y": 0.381},
+            "disco": {"x": 0.356, "y": 0.145},
+            "sconce": {"x": 0.913, "y": 0.365},
+        },
+    }
+    MANIFEST_OUT.write_text(json.dumps(manifest, indent=2) + "\n")
+    total_mb = sum(f.stat().st_size for f in frames) / (1024 * 1024)
+    print(f"[scrub-seq] Extracted {len(frames)} WebP frames ({total_mb:.2f} MB) -> {MANIFEST_OUT}")
+
+
+def transcode_assets(
+    source_mp4: Path,
+    target_width: int = 1280,
+    target_height: int = 720,
+    build_scrub_frames: bool = True,
+) -> None:
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise RuntimeError("ffmpeg and ffprobe are required on PATH.")
 
@@ -196,7 +253,7 @@ def transcode_assets(source_mp4: Path, target_width: int = 1280, target_height: 
         ]
     )
 
-    # 2. Primary VP9 WebM (24fps, muted -an, dense keyframes -g 12 for smooth scroll scrubbing, < 6 MB)
+    # 2. Primary VP9 WebM (24fps, muted -an, dense keyframes -g 12, < 6 MB)
     webm_attempts = [
         {"crf": "30", "bv": "2600k", "maxrate": "3000k"},
         {"crf": "34", "bv": "2000k", "maxrate": "2400k"},
@@ -294,6 +351,7 @@ def transcode_assets(source_mp4: Path, target_width: int = 1280, target_height: 
 
     # 4. Verify all constraints
     print("\n=== ASSET VERIFICATION REPORT ===")
+    detected_duration = 15.0
     for label, path, budget in [
         ("WebM (VP9)", WEBM_OUT, MAX_WEBM_BYTES),
         ("MP4 (H.264)", MP4_OUT, MAX_MP4_BYTES),
@@ -303,7 +361,8 @@ def transcode_assets(source_mp4: Path, target_width: int = 1280, target_height: 
         streams = info.get("streams", [])
         audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
         v = next((s for s in streams if s.get("codec_type") == "video"), {})
-        dur = float(info.get("format", {}).get("duration", 0))
+        dur = float(info.get("format", {}).get("duration", 15.0))
+        detected_duration = dur
         ok_budget = size_bytes <= budget
         print(
             f"  {label}: {size_bytes / (1024*1024):.2f} MB (budget <= {budget / (1024*1024):.0f} MB: {'OK' if ok_budget else 'OVER'}) | "
@@ -319,6 +378,9 @@ def transcode_assets(source_mp4: Path, target_width: int = 1280, target_height: 
     poster_kb = POSTER_OUT.stat().st_size / 1024
     print(f"  Poster (JPG): {poster_kb:.1f} KB -> {POSTER_OUT}")
 
+    if build_scrub_frames:
+        extract_scrub_sequence(MP4_OUT, detected_duration)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate & transcode Hollywood Hills Have Eyes hero video")
@@ -326,6 +388,7 @@ def main() -> int:
     parser.add_argument("--duration", default="15s", help="Target duration string (3s..15s)")
     parser.add_argument("--resolution", default="720p", choices=["360p", "720p", "1080p", "4k"], help="Generation resolution")
     parser.add_argument("--encode-only", type=Path, default=None, help="Skip API generation and transcode an existing local video")
+    parser.add_argument("--no-scrub-frames", action="store_true", help="Skip extracting WebP sequence frames")
     args = parser.parse_args()
 
     source = args.encode_only
@@ -334,7 +397,7 @@ def main() -> int:
     elif not source.exists():
         raise FileNotFoundError(f"Input video not found: {source}")
 
-    transcode_assets(source)
+    transcode_assets(source, build_scrub_frames=not args.no_scrub_frames)
     print("\nAll hero assets generated, verified, and wired into public/videos/.")
     return 0
 
